@@ -2,6 +2,8 @@
 
 A seven-page field guide to homelabbing, built with ASP.NET Core MVC and SQL Server. Trace a request from local DNS to a virtual server, then follow a sensor reading into Home Assistant. Additional field notes cover storage recovery and game hosting.
 
+The shared header links to all seven pages, including Home, Hosting & networking, Home automation, Media & storage, Game hosting, Service catalog, and About. On smaller screens, select **Menu** to open the same links. With JavaScript disabled, the links are visible directly.
+
 ## Install or update on Debian
 
 Use a fresh **Debian 12 or 13 amd64 VM**, with a suggested 2 vCPUs, 4 GB RAM, 25 GB disk, internet access, and port 80 available. From a **root shell**, paste this line. Paste the same line again to deploy a newer commit from `main`.

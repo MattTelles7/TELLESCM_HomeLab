@@ -1,6 +1,16 @@
 @{
     var controller = ViewContext.RouteData.Values["controller"]?.ToString();
     var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var pages = new (string Controller, string Action, string Label)[]
+    {
+        ("Home", "Index", "Home"),
+        ("Lab", "Index", "Hosting & networking"),
+        ("Lab", "SmartHome", "Home automation"),
+        ("Lab", "MediaServers", "Media & storage"),
+        ("Lab", "GameServers", "Game hosting"),
+        ("Catalog", "Index", "Service catalog"),
+        ("Home", "About", "About")
+    };
 }
 <!doctype html>
 <html lang="en">
@@ -12,17 +22,20 @@
     <title>@ViewData["Title"] | Home Lab Notes</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true">
+    <script src="~/js/navigation.js" asp-append-version="true" defer></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
         <div class="wrap masthead">
             <a class="brand" asp-controller="Home" asp-action="Index"><span class="book" aria-hidden="true"></span>Home Lab Notes</a>
-            <nav aria-label="Main navigation">
-                <a asp-controller="Home" asp-action="Index" aria-current="@(controller == "Home" && action == "Index" ? "page" : null)">Home</a>
-                <a asp-controller="Lab" asp-action="Index" aria-current="@(controller == "Lab" ? (action == "Index" ? "page" : "location") : null)">The lab</a>
-                <a asp-controller="Catalog" asp-action="Index" aria-current="@(controller == "Catalog" ? "page" : null)">Services</a>
-                <a asp-controller="Home" asp-action="About" aria-current="@(action == "About" ? "page" : null)">About</a>
+            <button type="button" class="nav-toggle" aria-controls="site-navigation" aria-expanded="false" hidden>Menu</button>
+            <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+                @foreach (var destination in pages)
+                {
+                    <a asp-controller="@destination.Controller" asp-action="@destination.Action"
+                       aria-current="@(controller == destination.Controller && action == destination.Action ? "page" : null)">@destination.Label</a>
+                }
             </nav>
         </div>
     </header>
