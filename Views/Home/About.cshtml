@@ -3,6 +3,12 @@
     <h1>Why I run a homelab</h1>
     <p class="intro">I’m interested in running the services I use and understanding what happens when they slow down or stop working. Running a photo library and a home automation service gives me a reason to learn Linux, networking, and storage together.</p>
     <h2>What I measure</h2><p>Before buying more hardware, I want to know which resource is limiting the workload. A used enterprise server can offer plenty of RAM and drive bays for the price. The other cost is what it draws at idle, when the fans and disks are still running but the VMs have little to do. A spare computer that averages 50 watts uses 1.2 kWh over 24 hours. That calculation helps me decide whether a service needs its own machine.</p>
+    <figure class="lab-figure">
+        <figcaption>One reading from my Proxmox host <small>December 2, 2026</small></figcaption>
+        <div class="chart-row"><span>CPU usage</span><meter min="0" max="100" value="11.44" aria-hidden="true"></meter><strong>11.44%</strong></div>
+        <div class="chart-row"><span>RAM usage</span><meter min="0" max="100" value="74.70" aria-hidden="true"></meter><strong>74.70%</strong></div>
+        <p>At capture, the guests and host together used 70.19 of 93.96 GiB of RAM. I’d look at memory use over a full day before sizing another VM.</p>
+    </figure>
     <h2>What I’m exploring</h2><p>With local AI, I’m interested in whether a model fits in GPU memory and responds quickly enough to use throughout the day. For workflow automation, I’d start a tool such as Hermes Agent with read access to a copy of my notes. Summarizing a maintenance log and changing a running service require different permissions.</p>
     <a class="note-link" asp-controller="Lab" asp-action="Index">Explore the hosting setup</a>
 </article>

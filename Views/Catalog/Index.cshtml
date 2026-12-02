@@ -26,6 +26,18 @@
     }
     else
     {
+        <figure class="lab-figure catalog-chart">
+            <figcaption>Matching services by category</figcaption>
+            @foreach (var group in Model.Services.GroupBy(service => service.Category.Name).OrderBy(group => group.Key))
+            {
+                var count = group.Count();
+                <div class="chart-row">
+                    <span>@group.Key</span>
+                    <meter min="0" max="@Model.Services.Count" value="@count" aria-hidden="true"></meter>
+                    <strong>@count of @Model.Services.Count</strong>
+                </div>
+            }
+        </figure>
         <table class="service-table">
             <caption>@Model.Services.Count @(Model.Services.Count == 1 ? "service" : "services")</caption>
             <thead><tr><th scope="col">Service</th><th scope="col">Purpose</th><th scope="col">Field notes</th></tr></thead>

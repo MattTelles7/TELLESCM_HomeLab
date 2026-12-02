@@ -3,11 +3,15 @@
     <article class="note">
         <header><h1>Home automation</h1>
         <p class="intro">I want household automations to work over the local network. For a washer, the sensor publishes watts to an MQTT broker. Home Assistant subscribes to the readings and decides when to send a completion alert.</p></header>
-        <ol class="flow" aria-label="Example washer notification workflow">
-            <li><strong>MQTT broker</strong><span>Delivers power readings</span></li>
-            <li><strong>Home Assistant</strong><span>Tracks the cycle state</span></li>
-            <li><strong>Phone</strong><span>Receives the completion alert</span></li>
-        </ol>
+        <figure class="lab-figure">
+            <figcaption>How a washer reading becomes a notification</figcaption>
+            <ol class="flow">
+                <li><strong>Sensor</strong><span>Publishes watts</span></li>
+                <li><strong>MQTT broker</strong><span>Forwards the reading</span></li>
+                <li><strong>Home Assistant</strong><span>Checks state and timer</span></li>
+                <li><strong>Phone</strong><span>Receives one alert</span></li>
+            </ol>
+        </figure>
         <h2>Choose the trigger from a measured cycle</h2>
         <p>I’d graph power from an appliance-rated sensor over a complete wash. For a longer history, InfluxDB can store the timestamped readings and Grafana can plot them. The idle reading sets the baseline. The longest low-power pause within the cycle tells me how long the automation needs to wait before calling it finished.</p>
         <h2>Track three states</h2>

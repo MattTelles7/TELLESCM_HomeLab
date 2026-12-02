@@ -68,10 +68,34 @@ main { min-height: 72vh; }
 .steps { padding-left: 1.55rem; }
 .steps li { padding-left: .45rem; margin-bottom: .8rem; }
 .steps li::marker { color: var(--clay); font-weight: 650; }
-.flow { list-style: none; padding: 1.3rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; background: var(--sage); border-radius: .5rem; }
-.flow li + li { border-left: 1px solid #b3c2a7; padding-left: 1rem; }
-.flow strong, .flow span { display: block; }
-.flow span, .chunk-aside figcaption { font-size: .9rem; }
+.lab-figure { margin: 1.7rem 0; padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid var(--line); border-radius: .65rem; background: #f0f2e9; }
+.lab-figure figcaption { margin-bottom: 1.15rem; font-weight: 650; }
+.lab-figure figcaption small { display: block; color: var(--soft); font-weight: 400; }
+.lab-figure p { margin: .9rem 0 0; font-size: .93rem; }
+.junction { display: grid; justify-items: center; }
+.junction-root, .junction-pair > div, .flow li { padding: .65rem .8rem; border-radius: .35rem; text-align: center; }
+.junction-root { position: relative; background: var(--moss); color: white; font-weight: 600; }
+.junction-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; width: 100%; position: relative; margin-top: 1.5rem; }
+.junction-pair > div, .flow li { position: relative; background: var(--paper); border: 1px solid #b9c4af; }
+.junction span, .flow span { display: block; color: var(--soft); font-size: .9rem; }
+.junction-root::after, .junction-pair > div::before { content: ""; position: absolute; left: 50%; height: .8rem; border-left: 2px solid #82977b; }
+.junction-root::after { top: 100%; }
+.junction-pair > div::before { bottom: 100%; }
+.junction-pair::before { content: ""; position: absolute; bottom: calc(100% + .7rem); inset-inline: calc(25% - .225rem); border-top: 2px solid #82977b; }
+.restore .junction-pair { margin: 0 0 1.5rem; }
+.restore .junction-root::after { top: auto; bottom: 100%; }
+.restore .junction-pair > div::before { bottom: auto; top: 100%; }
+.restore .junction-pair::before { bottom: auto; top: calc(100% + .7rem); }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.35rem; }
+.flow li { align-content: center; }
+.flow li + li::before { content: "→"; position: absolute; right: 100%; top: 50%; transform: translateY(-50%); width: 1.35rem; color: var(--moss); }
+.chart-row { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr auto; gap: .75rem; align-items: center; margin: .5rem 0; font-size: .93rem; }
+.chart-row strong { font-variant-numeric: tabular-nums; }
+.chart-row meter { appearance: none; display: block; width: 100%; min-width: 0; height: .7rem; overflow: hidden; background: #d5dfcd; border: 0; border-radius: .2rem; }
+.chart-row meter::-webkit-meter-bar { height: .7rem; background: #d5dfcd; border: 0; }
+.chart-row meter::-webkit-meter-optimum-value { background: var(--moss); }
+.chart-row meter::-moz-meter-bar { background: var(--moss); }
+.catalog-chart { max-width: 45rem; }
 .chunk-aside { float: right; width: 36%; margin: 0 0 1rem 2rem; text-align: center; }
 .chunk-aside figcaption { line-height: 1.45; margin-top: .5rem; }
 .page-intro { padding-top: clamp(2.5rem, 5vw, 4.8rem); }
@@ -96,8 +120,10 @@ main { min-height: 72vh; }
     .home-hero, .shelf-grid { grid-template-columns: 1fr; }
     .home-hero { gap: 1.8rem; }
     .specimen img { max-width: 17rem; }
-    .flow { grid-template-columns: 1fr; gap: .6rem; }
-    .flow li + li { border: 0; border-top: 1px solid #b3c2a7; padding: .6rem 0 0; }
+    .flow { grid-template-columns: 1fr; }
+    .flow li + li::before { content: "↓"; top: auto; bottom: 100%; right: 50%; transform: translateX(50%); line-height: 1.35rem; }
+    .chart-row { grid-template-columns: 1fr auto; gap: .15rem 1rem; margin-block: .8rem; }
+    .chart-row meter { grid-row: 2; grid-column: 1 / -1; }
     .chunk-aside { float: none; width: 75%; max-width: 14rem; margin: 1rem auto; }
     .filters { flex-direction: column; align-items: stretch; }
     .filters div:first-child { flex: auto; }

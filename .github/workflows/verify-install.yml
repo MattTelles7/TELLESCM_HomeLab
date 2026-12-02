@@ -58,11 +58,14 @@ jobs:
           ssh guest 'sudo bash -se' <<'CHECK'
           cd /opt/home-lab-notes
           for path in / /Lab /Lab/GameServers /Lab/MediaServers /Lab/SmartHome /Catalog /Home/About; do
-            curl -fsS "http://localhost$path" | grep -q '<h1'
+            page=$(curl -fsS "http://localhost$path")
+            grep -q '<h1' <<< "$page"
+            grep -q '<figure' <<< "$page"
           done
           curl -fsS 'http://localhost/Catalog?category=1&search=Paper' | grep -q '1 service</caption>'
           curl -fsS 'http://localhost/Catalog?category=4&search=n8n' | grep -q '>Automation</a>'
           curl -fsS 'http://localhost/Catalog?search=InfluxDB' | grep -q '>InfluxDB<small>'
+          curl -fsS 'http://localhost/Catalog?category=4&search=n8n' | grep -q '<strong>1 of 1</strong>'
           curl -fsS 'http://localhost/Catalog?search=zzznomatch' | grep -q 'No services match'
           docker compose exec -T db bash -c 'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -d HomeLabNotes -b' <<'SQL'
           UPDATE Services SET Purpose = 'Persistence test marker' WHERE Name = 'Paper';
