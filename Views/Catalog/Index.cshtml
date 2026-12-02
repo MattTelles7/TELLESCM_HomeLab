@@ -1,0 +1,47 @@
+@model HomeLab.Models.CatalogPage
+@{ ViewData["Title"] = "Service catalog"; }
+<header class="page-intro wrap">
+    <h1>Service catalog</h1>
+    <p>A small shelf of tools for a home lab. Look up what each one does, then open a field note to see where it fits.</p>
+</header>
+<section class="wrap catalog" aria-label="Browse services">
+    <form method="get" asp-action="Index" class="filters">
+        <div><label for="search">Search services</label><input class="form-control" id="search" name="search" type="search" value="@Model.Search" placeholder="Name or purpose" /></div>
+        <div><label for="category">Category</label><select class="form-select" id="category" name="category">
+            <option value="">All categories</option>
+            @foreach (var item in Model.Categories)
+            {
+                <option value="@item.Id" selected="@(Model.Category == item.Id)">@item.Name</option>
+            }
+        </select></div>
+        <button class="button" type="submit">Apply filters</button>
+        @if (!string.IsNullOrEmpty(Model.Search) || Model.Category.HasValue)
+        {
+            <a asp-action="Index">Clear filters</a>
+        }
+    </form>
+    @if (Model.Services.Count == 0)
+    {
+        <p class="empty">No services match these filters. Try another name or choose all categories.</p>
+    }
+    else
+    {
+        <table class="service-table">
+            <caption>@Model.Services.Count @(Model.Services.Count == 1 ? "service" : "services")</caption>
+            <thead><tr><th scope="col">Service</th><th scope="col">Purpose</th><th scope="col">Field notes</th></tr></thead>
+            <tbody>
+            @foreach (var service in Model.Services)
+            {
+                <tr>
+                    <th scope="row">@service.Name<small>@service.Category.Name</small></th>
+                    <td>@service.Purpose</td>
+                    <td>@foreach (var link in service.Notes)
+                    {
+                        <a asp-controller="Lab" asp-action="@link.Note.Action">@link.Note.Title</a>
+                    }</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</section>
