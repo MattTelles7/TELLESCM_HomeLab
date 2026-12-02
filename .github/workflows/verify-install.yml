@@ -1,0 +1,74 @@
+name: Verify installation
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  localdb:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Create the LocalDB catalog and check an MVC query
+        shell: pwsh
+        run: |
+          SqlLocalDB start MSSQLLocalDB
+          dotnet tool restore
+          dotnet ef database update
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet ef migrations has-pending-model-changes --no-build
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:ASPNETCORE_URLS = 'http://127.0.0.1:5050'
+          $app = Start-Process dotnet -ArgumentList 'bin/Debug/net10.0/HomeLab.dll' -PassThru
+          try {
+            $page = Invoke-WebRequest 'http://127.0.0.1:5050/Catalog?category=1&search=Paper' -MaximumRetryCount 10 -RetryIntervalSec 2
+            if ($page.Content -notmatch '1 service</caption>' -or $page.Content -notmatch '>Paper<') { throw 'Expected a single Paper result' }
+          } finally { Stop-Process -Id $app.Id -ErrorAction SilentlyContinue }
+
+  debian:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Boot a clean Debian 13 amd64 guest
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 qemu-utils cloud-image-utils
+          cd "$RUNNER_TEMP"
+          curl -fL --retry 3 -o debian.qcow2 https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-amd64.qcow2
+          qemu-img resize debian.qcow2 25G
+          ssh-keygen -q -t ed25519 -f guest-key -N ''
+          printf '#cloud-config\nusers:\n  - name: tester\n    sudo: ALL=(ALL) NOPASSWD:ALL\n    ssh_authorized_keys:\n      - %s\n' "$(cat guest-key.pub)" > guest.yaml
+          cloud-localds seed.img guest.yaml
+          sudo qemu-system-x86_64 -enable-kvm -cpu host -smp 2 -m 4096 -display none -daemonize \
+            -drive file=debian.qcow2,if=virtio,format=qcow2 -drive file=seed.img,if=virtio,format=raw \
+            -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22 -device virtio-net-pci,netdev=net0
+          mkdir -p ~/.ssh
+          printf 'Host guest\n HostName 127.0.0.1\n Port 2222\n User tester\n IdentityFile %s/guest-key\n StrictHostKeyChecking accept-new\n ConnectTimeout 3\n' "$RUNNER_TEMP" >> ~/.ssh/config
+          for attempt in {1..60}; do ssh guest true 2>/dev/null && break; sleep 3; done
+          ssh guest 'cloud-init status --wait'
+      - name: Run the published command and check the seven pages
+        run: |
+          command=$(grep '^apt-get update &&' README.md)
+          ssh guest "sudo bash -s" <<< "$command"
+          ssh guest 'sudo bash -se' <<'CHECK'
+          cd /opt/home-lab-notes
+          for path in / /Lab /Lab/GameServers /Lab/MediaServers /Lab/SmartHome /Catalog /Home/About; do
+            curl -fsS "http://localhost$path" | grep -q '<h1'
+          done
+          curl -fsS 'http://localhost/Catalog?category=1&search=Paper' | grep -q '1 service</caption>'
+          curl -fsS 'http://localhost/Catalog?search=zzznomatch' | grep -q 'No services match'
+          docker compose exec -T db bash -c 'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -d HomeLabNotes -b' <<'SQL'
+          UPDATE Services SET Purpose = 'Persistence test marker' WHERE Name = 'Paper';
+          SQL
+          # Recreate services and bring an older clean checkout forward in this disposable VM.
+          docker compose down
+          git switch --detach HEAD^
+          git branch -f main HEAD
+          git switch main
+          CHECK
+          ssh guest "sudo bash -s" <<< "$command"
+          ssh guest 'curl -fsS "http://localhost/Catalog?search=Paper"' | grep -q 'Persistence test marker'
