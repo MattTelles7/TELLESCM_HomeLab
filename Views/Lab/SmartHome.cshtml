@@ -1,15 +1,23 @@
-@{ ViewData["Title"] = "Smart home"; }
+@{ ViewData["Title"] = "Automation"; }
 <div class="wrap">
     <partial name="_FieldNav" />
     <article class="note">
-        <header><p class="kicker">Smart home</p><h1>Is the laundry done?</h1>
-        <p class="intro">A washer can pause between parts of a cycle. I’d like a single nudge when it finishes, preferably after the spin cycle and before I forget the towels.</p></header>
-        <ol class="flow" aria-label="Example automation states">
-            <li><strong>Idle</strong><span>Wait for a start</span></li><li><strong>Running</strong><span>Watch for a pause</span></li><li><strong>Finished</strong><span>Notify once</span></li>
+        <header><h1>Automation</h1>
+        <p class="intro">I use a washer cycle to explain how I design an automation. The sensor reports watts. The job is to decide when a full cycle has finished and send one notification.</p></header>
+        <ol class="flow" aria-label="Example washer notification workflow">
+            <li><strong>MQTT broker</strong><span>Delivers power readings</span></li>
+            <li><strong>Home Assistant</strong><span>Tracks the cycle state</span></li>
+            <li><strong>Phone</strong><span>Receives the completion alert</span></li>
         </ol>
-        <h2>Give the reading some context</h2><p>With a power sensor rated for the appliance, I’d record one complete wash and look at the pattern. Home Assistant can read a sensor directly or receive an update through an MQTT broker. A graph makes the short pauses easier to see.</p>
-        <h2>Remember that a wash started</h2><p>In this example, sustained power use marks the cycle as running. A brief dip does nothing. Once power stays near idle longer than the pauses observed in a normal cycle, the automation marks it finished and sends one notification.</p>
-        <h2>Wait for the next load</h2><p>The finished state prevents another alert while the washer sits idle. A fresh rise in power arms the next cycle. If the sensor goes offline, I’d wait for a real reading before deciding the load is done.</p>
-        <a class="note-link" asp-controller="Catalog" asp-action="Index" asp-route-category="4">Automation tools in the catalog</a>
+        <h2>Choose the trigger from a measured cycle</h2>
+        <p>I’d graph power from an appliance-rated sensor over a complete wash. For a longer history, InfluxDB can store the timestamped readings and Grafana can plot them. The idle reading sets the baseline. The longest low-power pause within the cycle tells me how long the automation needs to wait before calling it finished.</p>
+        <h2>Track three states</h2>
+        <ol class="steps">
+            <li><strong>Idle.</strong> Sustained power above the start threshold marks the cycle as running.</li>
+            <li><strong>Running.</strong> A drop to idle starts a timer. If power rises during the timer, cancel it. An unavailable sensor reading gives no evidence that the machine has stopped.</li>
+            <li><strong>Finished.</strong> When valid readings stay low for the full interval, send one alert. Further idle readings leave the state alone until a new cycle starts.</li>
+        </ol>
+        <h2>Where n8n fits</h2><p>Home Assistant can send the notification itself. For a workflow that also keeps a cycle log, it could send a completion event to an n8n webhook. n8n could write the start time, end time, and energy used to a database. A cycle ID lets a retry update the same record.</p>
+        <a class="note-link" asp-controller="Catalog" asp-action="Index" asp-route-category="4">Browse automation tools</a>
     </article>
 </div>

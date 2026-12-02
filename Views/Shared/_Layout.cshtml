@@ -20,8 +20,8 @@
             <a class="brand" asp-controller="Home" asp-action="Index"><span class="book" aria-hidden="true"></span>Home Lab Notes</a>
             <nav aria-label="Main navigation">
                 <a asp-controller="Home" asp-action="Index" aria-current="@(controller == "Home" && action == "Index" ? "page" : null)">Home</a>
-                <a asp-controller="Lab" asp-action="Index" aria-current="@(controller == "Lab" ? (action == "Index" ? "page" : "location") : null)">Field notes</a>
-                <a asp-controller="Catalog" asp-action="Index" aria-current="@(controller == "Catalog" ? "page" : null)">Catalog</a>
+                <a asp-controller="Lab" asp-action="Index" aria-current="@(controller == "Lab" ? (action == "Index" ? "page" : "location") : null)">The lab</a>
+                <a asp-controller="Catalog" asp-action="Index" aria-current="@(controller == "Catalog" ? "page" : null)">Services</a>
                 <a asp-controller="Home" asp-action="About" aria-current="@(action == "About" ? "page" : null)">About</a>
             </nav>
         </div>

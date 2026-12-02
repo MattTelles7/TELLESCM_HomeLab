@@ -1,21 +1,22 @@
 @{ ViewData["Title"] = "Home"; }
 <section class="wrap home-hero" aria-labelledby="welcome">
     <div>
-        <p class="kicker">A homelabber’s notebook</p>
-        <h1 id="welcome">A little lab<br>of my own.</h1>
-        <p class="intro">I like giving spare computers a job. Sometimes that’s keeping a Minecraft world running for friends. Sometimes it’s figuring out when the laundry is done.</p>
-        <a class="button" asp-controller="Lab" asp-action="GameServers">Read the Minecraft note</a>
+        <h1 id="welcome">My homelab</h1>
+        <p class="intro">I use spare hardware to host services at home. The workloads are different, but they share the same CPU time, storage, and network. A Minecraft server makes that easy to see when players start generating terrain.</p>
+        <a class="button" asp-controller="Lab" asp-action="GameServers">How I investigate Minecraft lag</a>
     </div>
     <figure class="specimen">
         <img src="~/images/chunk.png" width="330" height="258" alt="A cutaway of block terrain with a wooden cabin, a footbridge, and a small creek.">
         <figcaption>A Minecraft chunk <span>16 × 16 blocks across</span></figcaption>
     </figure>
 </section>
-<section class="wrap shelf" aria-labelledby="notebook">
-    <h2 id="notebook">From the notebook</h2>
+<section class="wrap shelf" aria-labelledby="workloads">
+    <h2 id="workloads">Services by workload</h2>
     <div class="shelf-grid">
-        <article><h3><a asp-controller="Lab" asp-action="Index">Inside the lab</a></h3><p>Follow one photo from a phone to a server on the shelf.</p></article>
-        <article><h3><a asp-controller="Lab" asp-action="MediaServers">Media &amp; storage</a></h3><p>Find out whether a backup can bring a missing picture back.</p></article>
-        <article><h3><a asp-controller="Lab" asp-action="SmartHome">Smart home</a></h3><p>Turn a washer’s power reading into a useful nudge.</p></article>
+        <article><h3><a asp-controller="Lab" asp-action="Index">Hosting &amp; networking</a></h3><p>Proxmox VE hosts VMs and Linux containers. UniFi handles network segmentation. NGINX Proxy Manager routes web requests to applications.</p></article>
+        <article><h3><a asp-controller="Lab" asp-action="MediaServers">Media &amp; storage</a></h3><p>TrueNAS provides file shares. Immich manages photo uploads and albums. Jellyfin reads a media library and streams it to clients.</p></article>
+        <article><h3><a asp-controller="Lab" asp-action="GameServers">Games &amp; voice</a></h3><p>AMP manages game server instances. Paper runs the Minecraft world and plugins. TeamSpeak provides voice chat alongside the game.</p></article>
+        <article><h3><a asp-controller="Lab" asp-action="SmartHome">Automation</a></h3><p>Home Assistant evaluates device states, MQTT carries sensor readings, and n8n connects services through webhooks and APIs.</p></article>
     </div>
+    <a class="note-link" asp-controller="Catalog" asp-action="Index">Browse the service catalog</a>
 </section>

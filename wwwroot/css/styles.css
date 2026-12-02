@@ -43,7 +43,7 @@ nav a[aria-current], nav a:hover { text-decoration: underline; text-decoration-t
 .specimen figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; padding-top: .8rem; border-top: 1px solid #bcc8b1; font-size: .9rem; }
 .specimen figcaption span, .chunk-aside figcaption { color: var(--soft); }
 .shelf { border-top: 1px solid var(--line); padding-block: 2.4rem 3rem; }
-.shelf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2.5rem; margin-top: 1.5rem; }
+.shelf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 2.5rem; margin-top: 1.5rem; }
 .shelf-grid article { border-left: 3px solid #aabb9b; padding-left: 1rem; }
 .shelf-grid h3 a { color: var(--ink); text-decoration-color: #9cae92; }
 .shelf-grid p { margin: .6rem 0 0; }

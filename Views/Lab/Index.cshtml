@@ -1,15 +1,15 @@
-@{ ViewData["Title"] = "Inside the lab"; }
+@{ ViewData["Title"] = "Hosting & networking"; }
 <div class="wrap">
     <partial name="_FieldNav" />
     <article class="note">
-        <header><p class="kicker">Inside the lab</p><h1>Where does a photo go?</h1>
-        <p class="intro">One picture from a phone is enough to explain why I like homelabbing. It needs a way in, somewhere to live, and a way back out.</p></header>
-        <ol class="flow" aria-label="Example photo journey">
-            <li><strong>Phone</strong><span>Picks a photo</span></li><li><strong>Immich</strong><span>Builds the library</span></li><li><strong>Storage</strong><span>Keeps the file</span></li>
+        <header><h1>Hosting &amp; networking</h1>
+        <p class="intro">When I place a service in the lab, I care about three things. What runs the process? Where does its data live? Which devices need to reach it? A photo upload is a useful example.</p></header>
+        <ol class="flow" aria-label="Example upload path">
+            <li><strong>Phone</strong><span>Uploads an original</span></li><li><strong>Immich</strong><span>Indexes the upload</span></li><li><strong>TrueNAS</strong><span>Stores the media file</span></li>
         </ol>
-        <h2>A home for the application</h2><p>In this example, the phone uploads a picture over Wi-Fi. Immich runs in a virtual machine on a spare computer. Proxmox lets that machine share the hardware with other projects while keeping its own operating system.</p>
-        <h2>A home for the file</h2><p>A storage system such as TrueNAS can hold the photo library on a file share. The photo service needs permission to use that share. A guest browsing the household Wi-Fi has no reason to see it.</p>
-        <h2>Room to experiment</h2><p>I like being able to try a new tool in its own environment. For an AI assistant such as Hermes Agent, I’d start with a copy of a few lab notes to summarize. The originals stay on their shelf.</p>
-        <a class="note-link" asp-action="MediaServers">Follow the photo into a backup</a>
+        <h2>Compute on Proxmox</h2><p>A virtual machine boots its own operating system. A Linux container shares the host kernel. I’d use a VM when an application needs its own kernel and consider a container for a lightweight Linux service. A Jupyter Notebook used to analyze a week of power readings can share a host with other services. I’d give its VM a memory limit so a large dataset leaves room for the photo service. For an AI tool such as Hermes Agent, I’d also limit which files the guest can read.</p>
+        <h2>Network access by role</h2><p>In a segmented UniFi network, trusted devices, guests, IoT devices, and servers can sit on separate VLANs. A firewall rule can let the phone reach the photo service while keeping the storage management interface off the guest network. If several web apps share one entry point, NGINX Proxy Manager can route a request by hostname.</p>
+        <h2>Storage outside the application</h2><p>In this example, Immich writes originals to a TrueNAS share and records album information in its database. Moving the VM to another host only gets the application running again if it can still mount that share and reach the database.</p>
+        <a class="note-link" asp-action="MediaServers">See how to test a photo library restore</a>
     </article>
 </div>

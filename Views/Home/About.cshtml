@@ -1,9 +1,8 @@
 @{ ViewData["Title"] = "About me"; }
 <article class="wrap about-note">
-    <p class="kicker">About me</p><h1>Why I keep a home lab</h1>
-    <p class="intro">I’m the person who looks at an old computer and wonders what else it could do. A home lab gives me a place to find out.</p>
-    <h2>Making something worth keeping</h2><p>I’m interested in the space between a technical experiment and something people at home actually use. A photo library should make a picture easy to find. A game server should let friends pick up where they left off. Those small outcomes give me a reason to learn the details.</p>
-    <h2>How I like to learn</h2><p>I enjoy changing one thing and watching what happens. That might mean checking tick time on a Minecraft server or looking at the power draw of a spare machine before giving it another job. Sometimes the best part is finding out that the hardware I already have is enough.</p>
-    <h2>What I’m exploring</h2><p>Local AI assistants, energy monitoring, and tools that can talk to each other keep drawing me back. I want control over where my data lives and a setup that someone else in the house can enjoy without needing a tour of the server.</p>
-    <a class="note-link" asp-controller="Lab" asp-action="GameServers">Read my game server field note</a>
+    <h1>Why I run a homelab</h1>
+    <p class="intro">I’m interested in running the services I use and understanding what happens when they slow down or stop working. Hosting a game or a photo library gives me a reason to learn Linux, networking, and storage together.</p>
+    <h2>What I measure</h2><p>Before buying more hardware, I want to know which resource is limiting the workload. For Minecraft I look at how long each server tick takes. For an always-on machine, I also care about its idle power draw. A spare computer that averages 50 watts uses 1.2 kWh over 24 hours. That calculation helps me decide whether a service needs its own machine.</p>
+    <h2>What I’m exploring</h2><p>With local AI, I’m interested in whether a model fits in GPU memory and responds quickly enough to use throughout the day. For workflow automation, I’d start a tool such as Hermes Agent with read access to a copy of my notes. Summarizing a maintenance log and changing a running service require different permissions.</p>
+    <a class="note-link" asp-controller="Lab" asp-action="Index">Explore the hosting setup</a>
 </article>
