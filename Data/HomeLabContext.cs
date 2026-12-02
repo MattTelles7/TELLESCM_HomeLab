@@ -34,7 +34,12 @@ public class HomeLabContext(DbContextOptions<HomeLabContext> options) : DbContex
             Service(8, 4, "Home Assistant", "Connects device states, timers, and household notifications."),
             Service(9, 4, "MQTT broker", "Passes messages such as a smart plug’s power reading between devices and services."),
             Service(10, 4, "n8n", "Connects services into workflows, such as routing a completed task to a notification."),
-            Service(11, 4, "Hermes Agent", "An AI assistant to explore for tasks such as summarizing a set of lab notes."));
+            Service(11, 4, "Hermes Agent", "An AI assistant to explore for tasks such as summarizing a maintenance log."),
+            Service(12, 3, "UniFi Network", "Configures VLANs and firewall rules for trusted clients, guests, servers, and IoT devices."),
+            Service(13, 3, "NGINX Proxy Manager", "Routes web requests by hostname to internal services and manages TLS certificates."),
+            Service(14, 1, "TeamSpeak", "Hosts voice channels independently of the Minecraft server process."),
+            Service(15, 3, "Jupyter Notebook", "Runs Python notebooks for examining measurements such as idle power draw."),
+            Service(16, 3, "InfluxDB", "Stores timestamped readings so Grafana can plot watts across a complete appliance cycle."));
 
         var notes = model.Entity<FieldNote>();
         notes.Property(n => n.Title).HasMaxLength(80);
@@ -42,16 +47,16 @@ public class HomeLabContext(DbContextOptions<HomeLabContext> options) : DbContex
         notes.HasIndex(n => n.Action).IsUnique();
         notes.HasData(
             new FieldNote { Id = 1, Action = "GameServers", Title = "Game servers" },
-            new FieldNote { Id = 2, Action = "Index", Title = "Inside the lab" },
+            new FieldNote { Id = 2, Action = "Index", Title = "Hosting & networking" },
             new FieldNote { Id = 3, Action = "MediaServers", Title = "Media & storage" },
-            new FieldNote { Id = 4, Action = "SmartHome", Title = "Smart home" });
+            new FieldNote { Id = 4, Action = "SmartHome", Title = "Automation" });
 
         var links = model.Entity<ServiceNote>();
         links.HasKey(l => new { l.LabServiceId, l.FieldNoteId });
         links.HasData(
             Link(1, 1), Link(2, 1), Link(3, 2), Link(3, 3), Link(4, 2), Link(4, 3),
             Link(5, 3), Link(6, 2), Link(7, 1), Link(7, 4), Link(8, 4), Link(9, 4),
-            Link(10, 4), Link(11, 2));
+            Link(10, 4), Link(11, 2), Link(12, 2), Link(13, 2), Link(14, 1), Link(15, 2), Link(16, 4));
     }
 
     private static LabService Service(int id, int category, string name, string purpose) =>

@@ -57,7 +57,7 @@ namespace HomeLab.Migrations
                         {
                             Id = 2,
                             Action = "Index",
-                            Title = "Inside the lab"
+                            Title = "Hosting & networking"
                         },
                         new
                         {
@@ -69,7 +69,7 @@ namespace HomeLab.Migrations
                         {
                             Id = 4,
                             Action = "SmartHome",
-                            Title = "Smart home"
+                            Title = "Automation"
                         });
                 });
 
@@ -178,8 +178,43 @@ namespace HomeLab.Migrations
                         {
                             Id = 11,
                             Name = "Hermes Agent",
-                            Purpose = "An AI assistant to explore for tasks such as summarizing a set of lab notes.",
+                            Purpose = "An AI assistant to explore for tasks such as summarizing a maintenance log.",
                             ServiceCategoryId = 4
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Name = "UniFi Network",
+                            Purpose = "Configures VLANs and firewall rules for trusted clients, guests, servers, and IoT devices.",
+                            ServiceCategoryId = 3
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Name = "NGINX Proxy Manager",
+                            Purpose = "Routes web requests by hostname to internal services and manages TLS certificates.",
+                            ServiceCategoryId = 3
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Name = "TeamSpeak",
+                            Purpose = "Hosts voice channels independently of the Minecraft server process.",
+                            ServiceCategoryId = 1
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Name = "Jupyter Notebook",
+                            Purpose = "Runs Python notebooks for examining measurements such as idle power draw.",
+                            ServiceCategoryId = 3
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Name = "InfluxDB",
+                            Purpose = "Stores timestamped readings so Grafana can plot watts across a complete appliance cycle.",
+                            ServiceCategoryId = 3
                         });
                 });
 
@@ -310,6 +345,31 @@ namespace HomeLab.Migrations
                         {
                             LabServiceId = 11,
                             FieldNoteId = 2
+                        },
+                        new
+                        {
+                            LabServiceId = 12,
+                            FieldNoteId = 2
+                        },
+                        new
+                        {
+                            LabServiceId = 13,
+                            FieldNoteId = 2
+                        },
+                        new
+                        {
+                            LabServiceId = 14,
+                            FieldNoteId = 1
+                        },
+                        new
+                        {
+                            LabServiceId = 15,
+                            FieldNoteId = 2
+                        },
+                        new
+                        {
+                            LabServiceId = 16,
+                            FieldNoteId = 4
                         });
                 });
 
