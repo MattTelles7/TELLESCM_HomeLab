@@ -21,6 +21,7 @@ The database lives in the named Docker volume `homelab-notes_catalog-data`. Gene
 Install the .NET 10 SDK and SQL Server Express LocalDB. In the project directory, run:
 
 ```powershell
+dotnet restore
 dotnet tool restore
 dotnet ef database update
 dotnet run
