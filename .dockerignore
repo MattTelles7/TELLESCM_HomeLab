@@ -2,3 +2,5 @@ bin/
 obj/
 .git/
 .vs/
+.DS_Store
+.env
