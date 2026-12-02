@@ -3,13 +3,20 @@
     <partial name="_FieldNav" />
     <article class="note">
         <header><h1>Hosting &amp; networking</h1>
-        <p class="intro">When I place a service in the lab, I care about three things. What runs the process? Where does its data live? Which devices need to reach it? A photo upload is a useful example.</p></header>
-        <ol class="flow" aria-label="Example upload path">
-            <li><strong>Phone</strong><span>Uploads an original</span></li><li><strong>Immich</strong><span>Indexes the upload</span></li><li><strong>TrueNAS</strong><span>Stores the media file</span></li>
+        <p class="intro">A spare server can host the photo library, the MQTT broker, and a development VM. The interesting part is what they share. Rebooting that one machine takes down every guest on it.</p></header>
+        <h2>Place the workload</h2>
+        <p>Proxmox VE can run a VM with its own kernel or a Linux container (LXC) that shares the host kernel. For a Jupyter notebook that occasionally loads a large dataset, I’d set a guest memory limit and leave headroom for the services that need to stay responsive. For an assistant such as Hermes Agent, I’d also restrict which files its guest can mount.</p>
+        <h2>Trace a request</h2>
+        <ol class="flow" aria-label="Example request path to a self-hosted service">
+            <li><strong>Local DNS</strong><span>Resolves the service name to the proxy address</span></li>
+            <li><strong>Reverse proxy</strong><span>Terminates TLS and selects the upstream</span></li>
+            <li><strong>Application</strong><span>Reads its database and media share</span></li>
         </ol>
-        <h2>Compute on Proxmox</h2><p>A virtual machine boots its own operating system. A Linux container shares the host kernel. I’d use a VM when an application needs its own kernel and consider a container for a lightweight Linux service. A Jupyter Notebook used to analyze a week of power readings can share a host with other services. I’d give its VM a memory limit so a large dataset leaves room for the photo service. For an AI tool such as Hermes Agent, I’d also limit which files the guest can read.</p>
-        <h2>Network access by role</h2><p>In a segmented UniFi network, trusted devices, guests, IoT devices, and servers can sit on separate VLANs. A firewall rule can let the phone reach the photo service while keeping the storage management interface off the guest network. If several web apps share one entry point, NGINX Proxy Manager can route a request by hostname.</p>
-        <h2>Storage outside the application</h2><p>In this example, Immich writes originals to a TrueNAS share and records album information in its database. Moving the VM to another host only gets the application running again if it can still mount that share and reach the database.</p>
-        <a class="note-link" asp-action="MediaServers">See how to test a photo library restore</a>
+        <p>“It’s always DNS” is a homelab cliché with a useful first test. If Immich works by its internal address but fails by name, I’d check which address the client’s resolver returns. If the name resolves and NGINX Proxy Manager returns a 502, I’d check the upstream port and whether the application is listening.</p>
+        <p>VLANs let a UniFi network put guests, servers, and IoT devices on separate networks. In a sensor setup, the IoT network needs a route and a firewall rule permitting the MQTT connection. It has no reason to reach the Proxmox management interface.</p>
+        <h2>Plan the restart</h2>
+        <p>If TrueNAS supplies the Immich media share, the network and storage need to be available before the photo service accepts uploads. After maintenance I’d check the mount, upload a test image, and retrieve the original. A VM can boot successfully while its storage is still unavailable.</p>
+        <p>This website has a smaller version of that dependency. The Debian installer waits for SQL Server, applies the database migrations, then starts the web container. It checks the catalog page because that request exercises both the web server and its database connection.</p>
+        <a class="note-link" asp-action="SmartHome">Follow a sensor reading into Home Assistant</a>
     </article>
 </div>

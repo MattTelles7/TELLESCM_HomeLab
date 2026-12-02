@@ -33,6 +33,7 @@ main { min-height: 72vh; }
 nav a[aria-current], nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .42rem; }
 .kicker { font-size: .88rem; font-weight: 650; color: var(--clay); margin-bottom: 1rem; }
 .home-hero { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(3rem, 6vw, 5.8rem); }
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .home-hero h1 { font-size: clamp(3.5rem, 6.6vw, 6rem); margin: 0; }
 .intro, .page-intro p { font-size: clamp(1.06rem, 1.6vw, 1.2rem); line-height: 1.65; margin: 1.3rem 0 1.6rem; }
 .button { display: inline-block; background: var(--moss); color: #fff; border: 1px solid var(--moss); border-radius: .45rem; padding: .67rem 1.15rem; font-weight: 600; text-decoration: none; }

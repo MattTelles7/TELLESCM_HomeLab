@@ -1,8 +1,8 @@
 @{ ViewData["Title"] = "About me"; }
 <article class="wrap about-note">
     <h1>Why I run a homelab</h1>
-    <p class="intro">I’m interested in running the services I use and understanding what happens when they slow down or stop working. Hosting a game or a photo library gives me a reason to learn Linux, networking, and storage together.</p>
-    <h2>What I measure</h2><p>Before buying more hardware, I want to know which resource is limiting the workload. For Minecraft I look at how long each server tick takes. For an always-on machine, I also care about its idle power draw. A spare computer that averages 50 watts uses 1.2 kWh over 24 hours. That calculation helps me decide whether a service needs its own machine.</p>
+    <p class="intro">I’m interested in running the services I use and understanding what happens when they slow down or stop working. Running a photo library and a home automation service gives me a reason to learn Linux, networking, and storage together.</p>
+    <h2>What I measure</h2><p>Before buying more hardware, I want to know which resource is limiting the workload. A used enterprise server can offer plenty of RAM and drive bays for the price. The other cost is what it draws at idle, when the fans and disks are still running but the VMs have little to do. A spare computer that averages 50 watts uses 1.2 kWh over 24 hours. That calculation helps me decide whether a service needs its own machine.</p>
     <h2>What I’m exploring</h2><p>With local AI, I’m interested in whether a model fits in GPU memory and responds quickly enough to use throughout the day. For workflow automation, I’d start a tool such as Hermes Agent with read access to a copy of my notes. Summarizing a maintenance log and changing a running service require different permissions.</p>
     <a class="note-link" asp-controller="Lab" asp-action="Index">Explore the hosting setup</a>
 </article>

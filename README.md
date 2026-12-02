@@ -1,6 +1,6 @@
 # Home Lab Notes
 
-A seven-page field guide to homelabbing, built with ASP.NET Core MVC and SQL Server. Browse services by workload, trace an Immich upload, compare Minecraft tick times, or follow a power reading through a Home Assistant automation.
+A seven-page field guide to homelabbing, built with ASP.NET Core MVC and SQL Server. Trace a request from local DNS to a virtual server, then follow a sensor reading into Home Assistant. Additional field notes cover storage recovery and game hosting.
 
 ## Install or update on Debian
 
@@ -40,9 +40,9 @@ Open the address printed by ASP.NET Core. The default connection string in `apps
 
 | Time | Screen and talking point |
 | --- | --- |
-| 0:00–0:40 | Open Home. Explain what you enjoy about repurposing hardware, and use the cabin illustration to introduce a Minecraft chunk. |
-| 0:40–1:35 | Open the Minecraft note. Explain a tick in your own words and show how comparing existing and newly generated terrain could help diagnose lag. |
-| 1:35–2:30 | Follow the game tools link. Clear the filter, search for Immich, and open a related field note. Show how one tool connects to two topics. |
+| 0:00–0:40 | Open Home. Use the rack illustration to identify the switch, host, storage, and UPS. Explain what makes repurposing a machine worth the cost of running it. |
+| 0:40–1:35 | Open Hosting & networking. Trace one photo request through DNS, the proxy, and the application. Explain why a VM can boot before its media share is ready. |
+| 1:35–2:30 | Open Home automation. Explain how the washer rule avoids duplicate alerts. Follow its catalog link, search for MQTT, and show the matching service. |
 | 2:30–3:35 | Show the catalog controller, the context registration in Program.cs, and the initial migration. Trace one catalog row from SQL Server to Razor and explain why categories have their own table. |
 | 3:35–4:25 | Show the Debian command and the running site. Explain where the database persists and how a later commit reaches the VM. |
 | 4:25–5:00 | End on About. Describe a design decision you can explain from the code and one thing you learned from running the project yourself. |

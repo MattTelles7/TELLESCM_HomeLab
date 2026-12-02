@@ -2,8 +2,8 @@
 <div class="wrap">
     <partial name="_FieldNav" />
     <article class="note">
-        <header><h1>Automation</h1>
-        <p class="intro">I use a washer cycle to explain how I design an automation. The sensor reports watts. The job is to decide when a full cycle has finished and send one notification.</p></header>
+        <header><h1>Home automation</h1>
+        <p class="intro">I want household automations to work over the local network. For a washer, the sensor publishes watts to an MQTT broker. Home Assistant subscribes to the readings and decides when to send a completion alert.</p></header>
         <ol class="flow" aria-label="Example washer notification workflow">
             <li><strong>MQTT broker</strong><span>Delivers power readings</span></li>
             <li><strong>Home Assistant</strong><span>Tracks the cycle state</span></li>
@@ -18,6 +18,9 @@
             <li><strong>Finished.</strong> When valid readings stay low for the full interval, send one alert. Further idle readings leave the state alone until a new cycle starts.</li>
         </ol>
         <h2>Where n8n fits</h2><p>Home Assistant can send the notification itself. For a workflow that also keeps a cycle log, it could send a completion event to an n8n webhook. n8n could write the start time, end time, and energy used to a database. A cycle ID lets a retry update the same record.</p>
+        <h2>Monitor the rack during a power outage</h2>
+        <p>A UPS gives the servers time to shut down cleanly. Network UPS Tools (NUT) can expose its power status to Home Assistant. I’d trigger one notification when the UPS switches to battery and another when utility power returns. A missing reading should show as unavailable, since losing contact with the UPS and losing utility power are different events.</p>
+        <p>For shutdown I’d use NUT’s host monitor, <code>upsmon</code>. That keeps low-battery shutdown available even if the Home Assistant VM has already stopped. <a href="https://www.home-assistant.io/integrations/nut/">Home Assistant integration</a> · <a href="https://networkupstools.org/docs/man/upsmon.html">NUT monitor reference</a></p>
         <a class="note-link" asp-controller="Catalog" asp-action="Index" asp-route-category="4">Browse automation tools</a>
     </article>
 </div>

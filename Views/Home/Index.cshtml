@@ -2,21 +2,24 @@
 <section class="wrap home-hero" aria-labelledby="welcome">
     <div>
         <h1 id="welcome">My homelab</h1>
-        <p class="intro">I use spare hardware to host services at home. The workloads are different, but they share the same CPU time, storage, and network. A Minecraft server makes that easy to see when players start generating terrain.</p>
-        <a class="button" asp-controller="Lab" asp-action="GameServers">How I investigate Minecraft lag</a>
+        <p class="intro">I use spare hardware to host services and automate things around the house. A single power reading can travel from a sensor, through a network switch, to a Home Assistant rule running on a server I manage.</p>
+        <div class="hero-links">
+            <a class="button" asp-controller="Lab" asp-action="Index">Explore the server setup</a>
+            <a asp-controller="Lab" asp-action="SmartHome">Home automation</a>
+        </div>
     </div>
     <figure class="specimen">
-        <img src="~/images/chunk.png" width="330" height="258" alt="A cutaway of block terrain with a wooden cabin, a footbridge, and a small creek.">
-        <figcaption>A Minecraft chunk <span>16 × 16 blocks across</span></figcaption>
+        <img src="~/images/rack.png" width="330" height="258" alt="Illustrated rack with patch cables, a network switch, a compute server, six storage bays, and a battery backup.">
+        <figcaption>Example homelab rack <span>Network, compute, storage &amp; power</span></figcaption>
     </figure>
 </section>
 <section class="wrap shelf" aria-labelledby="workloads">
     <h2 id="workloads">Services by workload</h2>
     <div class="shelf-grid">
-        <article><h3><a asp-controller="Lab" asp-action="Index">Hosting &amp; networking</a></h3><p>Proxmox VE hosts VMs and Linux containers. UniFi handles network segmentation. NGINX Proxy Manager routes web requests to applications.</p></article>
-        <article><h3><a asp-controller="Lab" asp-action="MediaServers">Media &amp; storage</a></h3><p>TrueNAS provides file shares. Immich manages photo uploads and albums. Jellyfin reads a media library and streams it to clients.</p></article>
-        <article><h3><a asp-controller="Lab" asp-action="GameServers">Games &amp; voice</a></h3><p>AMP manages game server instances. Paper runs the Minecraft world and plugins. TeamSpeak provides voice chat alongside the game.</p></article>
-        <article><h3><a asp-controller="Lab" asp-action="SmartHome">Automation</a></h3><p>Home Assistant evaluates device states, MQTT carries sensor readings, and n8n connects services through webhooks and APIs.</p></article>
+        <article><h3><a asp-controller="Lab" asp-action="Index">Hosting &amp; networking</a></h3><p>Follow a request through DNS and a reverse proxy to a Proxmox guest. Check what that guest needs to come back after a reboot.</p></article>
+        <article><h3><a asp-controller="Lab" asp-action="SmartHome">Home automation</a></h3><p>Use MQTT and Home Assistant to track a washer cycle, or use a UPS status change to detect a power outage.</p></article>
+        <article><h3><a asp-controller="Lab" asp-action="MediaServers">Media &amp; storage</a></h3><p>Recover an Immich library from its database and media backups. Opening an original photo and finding its album tests both halves of the restore.</p></article>
+        <article><h3><a asp-controller="Lab" asp-action="GameServers">Game hosting</a></h3><p>Paper, AMP, and TeamSpeak support a multiplayer server. Minecraft tick times offer a way to measure how a shared host handles bursts of CPU work.</p></article>
     </div>
     <a class="note-link" asp-controller="Catalog" asp-action="Index">Browse the service catalog</a>
 </section>
