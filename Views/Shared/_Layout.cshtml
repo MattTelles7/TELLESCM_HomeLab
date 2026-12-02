@@ -1,23 +1,32 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A place to explore home lab projects, services, and notes.">
-  <title>@ViewData["Title"] | Home Lab</title>
-  <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#254b3c">
+    <meta name="description" content="Personal field notes on running game servers, keeping photos at home, and connecting everyday devices.">
+    <title>@ViewData["Title"] | Home Lab Notes</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true">
 </head>
 <body>
-  <header class="header wrap">
-    <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">▦</span> HOME LAB <span class="brand-sub">/ NOTES</span></a>
-    <nav aria-label="Main navigation">
-      <a asp-controller="Home" asp-action="Index">Home</a>
-      <a asp-controller="Lab" asp-action="Index">The lab</a>
-      <a asp-controller="Lab" asp-action="GameServers">Games</a>
-      <a asp-controller="Lab" asp-action="MediaServers">Media</a>
-    </nav>
-  </header>
-  <main id="top">@RenderBody()</main>
-  <footer class="wrap footer"><span>▦ &nbsp; HOME LAB / NOTES</span><span>BUILT FOR CURIOSITY.</span></footer>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="wrap masthead">
+            <a class="brand" asp-controller="Home" asp-action="Index"><span class="book" aria-hidden="true"></span>Home Lab Notes</a>
+            <nav aria-label="Main navigation">
+                <a asp-controller="Home" asp-action="Index" aria-current="@(controller == "Home" && action == "Index" ? "page" : null)">Home</a>
+                <a asp-controller="Lab" asp-action="Index" aria-current="@(controller == "Lab" ? (action == "Index" ? "page" : "location") : null)">Field notes</a>
+                <a asp-controller="Catalog" asp-action="Index" aria-current="@(controller == "Catalog" ? "page" : null)">Catalog</a>
+                <a asp-controller="Home" asp-action="About" aria-current="@(action == "About" ? "page" : null)">About</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main" tabindex="-1">@RenderBody()</main>
+    <footer class="wrap footer"><span>Home Lab Notes</span><a href="#main">Back to top</a></footer>
 </body>
 </html>

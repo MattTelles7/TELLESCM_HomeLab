@@ -1,11 +1,15 @@
-@{ ViewData["Title"] = "The lab"; }
-<section class="wrap inner-page">
-  <p class="eyebrow">01 / THE LAB</p>
-  <h1>Servers &amp; services.</h1>
-  <p class="lead">A home lab is a place to learn by running and maintaining services yourself.</p>
-  <div class="content-grid">
-    <article><h2>Start small</h2><p>A spare computer or a small server can be a useful starting point. The hardware can grow alongside the projects it supports.</p></article>
-    <article><h2>Learn the basics</h2><p>Networking, updates, storage, and backups are all part of keeping a lab useful and manageable.</p></article>
-  </div>
-  <div class="page-links"><a asp-action="GameServers">Game servers →</a><a asp-action="MediaServers">Media servers →</a></div>
-</section>
+@{ ViewData["Title"] = "Inside the lab"; }
+<div class="wrap">
+    <partial name="_FieldNav" />
+    <article class="note">
+        <header><p class="kicker">Inside the lab</p><h1>Where does a photo go?</h1>
+        <p class="intro">One picture from a phone is enough to explain why I like homelabbing. It needs a way in, somewhere to live, and a way back out.</p></header>
+        <ol class="flow" aria-label="Example photo journey">
+            <li><strong>Phone</strong><span>Picks a photo</span></li><li><strong>Immich</strong><span>Builds the library</span></li><li><strong>Storage</strong><span>Keeps the file</span></li>
+        </ol>
+        <h2>A home for the application</h2><p>In this example, the phone uploads a picture over Wi-Fi. Immich runs in a virtual machine on a spare computer. Proxmox lets that machine share the hardware with other projects while keeping its own operating system.</p>
+        <h2>A home for the file</h2><p>A storage system such as TrueNAS can hold the photo library on a file share. The photo service needs permission to use that share. A guest browsing the household Wi-Fi has no reason to see it.</p>
+        <h2>Room to experiment</h2><p>I like being able to try a new tool in its own environment. For an AI assistant such as Hermes Agent, I’d start with a copy of a few lab notes to summarize. The originals stay on their shelf.</p>
+        <a class="note-link" asp-action="MediaServers">Follow the photo into a backup</a>
+    </article>
+</div>

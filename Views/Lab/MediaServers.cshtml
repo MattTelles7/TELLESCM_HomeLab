@@ -1,11 +1,17 @@
-@{ ViewData["Title"] = "Media servers"; }
-<section class="wrap inner-page">
-  <p class="eyebrow">03 / MEDIA &amp; STORAGE</p>
-  <h1>Media servers.</h1>
-  <p class="lead">A media server can bring a personal collection together and make it available across devices at home.</p>
-  <div class="content-grid">
-    <article><h2>Organize the library</h2><p>Clear folders and consistent names can make a collection easier to browse and maintain.</p></article>
-    <article><h2>Plan for storage</h2><p>Capacity, backups, and access are worth considering before a collection grows.</p></article>
-  </div>
-  <div class="page-links"><a asp-action="Index">← The lab</a><a asp-action="GameServers">Game servers →</a></div>
-</section>
+@{ ViewData["Title"] = "Media & storage"; }
+<div class="wrap">
+    <partial name="_FieldNav" />
+    <article class="note">
+        <header><p class="kicker">Media &amp; storage</p><h1>Bring one photo back</h1>
+        <p class="intro">What I want from a photo backup is simple. If a favorite picture disappears, I want to open it again.</p></header>
+        <h2>Know what belongs together</h2><p>A library has more than files. In Immich, the originals and the database both matter. Keeping a database backup alongside a matching copy of the media gives a restore somewhere to start. Synchronizing a deletion to another device can remove the picture there, too.</p>
+        <h2>A small restore rehearsal</h2>
+        <ol class="steps">
+            <li><strong>Pick a recognizable test photo.</strong> Note its filename, dimensions, and album.</li>
+            <li><strong>Restore into a separate test library.</strong> Use a matching database backup and media copy. Keep the everyday library available during the rehearsal.</li>
+            <li><strong>Open the original.</strong> Check that the full-size image opens and the album still contains it. A thumbnail alone only proves the preview survived.</li>
+        </ol>
+        <p>The same storage can also serve a Jellyfin media collection. I’d give that service read access to the folders it plays and keep the photo backups separate.</p>
+        <a class="note-link" asp-controller="Catalog" asp-action="Index" asp-route-category="2">Storage and media tools in the catalog</a>
+    </article>
+</div>

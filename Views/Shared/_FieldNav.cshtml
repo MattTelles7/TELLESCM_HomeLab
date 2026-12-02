@@ -1,0 +1,7 @@
+@{ var action = ViewContext.RouteData.Values["action"]?.ToString(); }
+<nav class="field-nav" aria-label="Field notes">
+    <a asp-controller="Lab" asp-action="Index" aria-current="@(action == "Index" ? "page" : null)">Inside the lab</a>
+    <a asp-controller="Lab" asp-action="GameServers" aria-current="@(action == "GameServers" ? "page" : null)">Game servers</a>
+    <a asp-controller="Lab" asp-action="MediaServers" aria-current="@(action == "MediaServers" ? "page" : null)">Media &amp; storage</a>
+    <a asp-controller="Lab" asp-action="SmartHome" aria-current="@(action == "SmartHome" ? "page" : null)">Smart home</a>
+</nav>

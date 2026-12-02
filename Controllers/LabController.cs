@@ -7,4 +7,5 @@ public class LabController : Controller
     public IActionResult Index() => View();
     public IActionResult GameServers() => View();
     public IActionResult MediaServers() => View();
+    public IActionResult SmartHome() => View();
 }

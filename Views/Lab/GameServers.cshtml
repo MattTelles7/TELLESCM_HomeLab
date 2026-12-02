@@ -1,11 +1,19 @@
 @{ ViewData["Title"] = "Game servers"; }
-<section class="wrap inner-page">
-  <p class="eyebrow">02 / PLAY TOGETHER</p>
-  <h1>Game servers.</h1>
-  <p class="lead">Hosting a game server is a practical way to explore services, networking, and shared spaces for friends.</p>
-  <div class="content-grid">
-    <article><h2>Keep it running</h2><p>Choosing hardware, checking resource use, and applying updates are all part of maintaining a server.</p></article>
-    <article><h2>Protect the progress</h2><p>Regular backups and a plan for restoring game data help make experiments easier to recover from.</p></article>
-  </div>
-  <div class="page-links"><a asp-action="Index">← The lab</a><a asp-action="MediaServers">Media servers →</a></div>
-</section>
+<div class="wrap">
+    <partial name="_FieldNav" />
+    <article class="note">
+        <header><p class="kicker">Game servers</p><h1>When exploring makes a world lag</h1>
+        <p class="intro">Imagine two friends on a Minecraft server. One is sorting chests at home. The other heads past the edge of the map. Why might both players feel the game slow down?</p></header>
+        <figure class="chunk-aside"><img src="~/images/chunk.png" width="330" height="258" alt="A cabin on one square of Minecraft terrain."><figcaption>Each new chunk adds another piece of terrain to the world.</figcaption></figure>
+        <h2>A clock inside the game</h2>
+        <p>The server aims to update the world 20 times a second. Each update is a <em>tick</em>. That gives it about 50 milliseconds to move creatures, process blocks, and keep players in sync. If ticks regularly take longer, everyone can feel the delay.</p>
+        <h2>Try two short walks</h2>
+        <ol class="steps">
+            <li><strong>Walk through familiar ground.</strong> With the same players online, watch milliseconds per tick (MSPT) on a route that already exists.</li>
+            <li><strong>Walk into new terrain.</strong> Watch the timing again as the server generates chunks. A jump here gives me something specific to investigate.</li>
+            <li><strong>Change one thing and repeat.</strong> On a copy of the world, generate a small area ahead of time. Walk the route again and weigh any improvement against the extra disk space.</li>
+        </ol>
+        <p>If both walks are slow, I’d look at what else is running during those ticks before spending money on hardware.</p>
+        <a class="note-link" asp-controller="Catalog" asp-action="Index" asp-route-category="1">Game server tools in the catalog</a>
+    </article>
+</div>
